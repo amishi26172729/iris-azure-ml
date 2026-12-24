@@ -1,0 +1,23 @@
+name: Check target workspace
+on:
+  workflow_call:
+    inputs:
+      target:
+        required: true
+        type: string
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target }}
+    steps:
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - run: az extension add --name ml --upgrade
+      - run: >-
+          az ml workspace show
+          --name "${{ vars.AZURE_ML_WORKSPACE }}"
+          --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}"
+          -o table
