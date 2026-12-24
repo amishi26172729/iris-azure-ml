@@ -11,7 +11,7 @@ X, y = load_iris(return_X_y=True, as_frame=True)
 X.columns = ["sepal_length", "sepal_width", "petal_length", "petal_width"]
 Xtrain, Xtest, ytrain, ytest = train_test_split(
     X, y, test_size=0.2, random_state=42, stratify=y)
-for version, trees in [(1, 50), (2, 100)]:
+for version, trees in [(1, 50), (2, 120)]:
     model = RandomForestClassifier(n_estimators=trees, random_state=42)
     model.fit(Xtrain, ytrain)
     pred = model.predict(Xtest)
