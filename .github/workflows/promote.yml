@@ -1,0 +1,22 @@
+name: Validate environment promotion
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  development:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/target-check.yml
+    with:
+      target: development
+  test:
+    needs: development
+    uses: ./.github/workflows/target-check.yml
+    with:
+      target: test
+  production:
+    needs: test
+    uses: ./.github/workflows/target-check.yml
+    with:
+      target: production
